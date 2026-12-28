@@ -1,0 +1,1012 @@
+{
+ "id": "kuba",
+ "parts": [
+  {
+   "n": 1,
+   "audio": "part1.wav",
+   "tag": "KUBA • USA ATTACKERAR",
+   "logo": true,
+   "chain": {
+    "labels": [
+     "RÄDEN",
+     "15 MIL",
+     "BLOCKAD",
+     "VÄRLDEN?"
+    ],
+    "unlockAt": [
+     "@2:slog",
+     "@4:femton",
+     "@6:bränsleblockad",
+     null
+    ]
+   },
+   "scenes": [
+    {
+     "key": "forsta",
+     "script": "För första gången sedan Grisbukten år 1961 har USA precis genomfört en direkt militär attack mot Kuba.",
+     "source": null,
+     "chrome": true,
+     "body": {
+      "type": "stack",
+      "gap": 26,
+      "widgets": [
+       {
+        "t": "map",
+        "title": "KUBA",
+        "view": {
+         "lon0": -86,
+         "lon1": -73,
+         "lat0": 19.5,
+         "lat1": 24.3
+        },
+        "squash": 0.9,
+        "dots": 74,
+        "at": "@För",
+        "markers": [
+         {
+          "label": "GRISBUKTEN",
+          "lon": -81.15,
+          "lat": 22.07,
+          "at": "@Grisbukten",
+          "tone": "muted",
+          "side": "b"
+         },
+         {
+          "label": "HAVANNA",
+          "lon": -82.36,
+          "lat": 23.13,
+          "at": "@attack",
+          "tone": "red",
+          "side": "t"
+         }
+        ]
+       },
+       {
+        "t": "timeline",
+        "nodes": [
+         {
+          "label": "1961",
+          "sub": "GRISBUKTEN",
+          "at": "@1961"
+         },
+         {
+          "label": "I NATT",
+          "sub": "F-35 MOT HAVANNA",
+          "tone": "red",
+          "at": "@precis"
+         }
+        ]
+       },
+       {
+        "t": "bigtext",
+        "text": "FÖRSTA GÅNGEN",
+        "sub": "SEDAN GRISBUKTEN",
+        "at": "@första-0.1",
+        "size": 150
+       }
+      ]
+     }
+    },
+    {
+     "key": "natt",
+     "script": "I natt slog amerikanska F-35-stridsflyg till mot en militär anläggning och ett marinvarv i Havannas hamn.",
+     "source": "KÄLLA: NBC • AXIOS",
+     "chrome": true,
+     "body": {
+      "type": "stack",
+      "gap": 26,
+      "widgets": [
+       {
+        "t": "pict",
+        "height": 480,
+        "at": "@natt",
+        "items": [
+         {
+          "k": "plane",
+          "x": -80,
+          "y": 110,
+          "s": 1.1,
+          "at": "@F-35-stridsflyg",
+          "move": {
+           "x": 400,
+           "y": 110,
+           "at": "@F-35-stridsflyg",
+           "dur": 44
+          }
+         },
+         {
+          "k": "plane",
+          "x": -80,
+          "y": 235,
+          "s": 1.1,
+          "at": "@F-35-stridsflyg+0.25",
+          "move": {
+           "x": 400,
+           "y": 235,
+           "at": "@F-35-stridsflyg+0.25",
+           "dur": 44
+          }
+         },
+         {
+          "k": "plane",
+          "x": -80,
+          "y": 360,
+          "s": 1.1,
+          "at": "@F-35-stridsflyg+0.5",
+          "move": {
+           "x": 400,
+           "y": 360,
+           "at": "@F-35-stridsflyg+0.5",
+           "dur": 44
+          }
+         },
+         {
+          "k": "box",
+          "x": 500,
+          "y": 40,
+          "w": 350,
+          "h": 100,
+          "text": "MILITÄR ANLÄGGNING",
+          "at": "@militär",
+          "dashed": true,
+          "tone": "red",
+          "size": 24
+         },
+         {
+          "k": "x",
+          "x": 675,
+          "y": 90,
+          "s": 1.6,
+          "at": "@anläggning"
+         },
+         {
+          "k": "ship",
+          "x": 675,
+          "y": 250,
+          "s": 1.0,
+          "at": "@marinvarv"
+         },
+         {
+          "k": "x",
+          "x": 675,
+          "y": 250,
+          "s": 1.6,
+          "at": "@marinvarv+0.3"
+         },
+         {
+          "k": "box",
+          "x": 500,
+          "y": 340,
+          "w": 350,
+          "h": 100,
+          "text": "MARINVARV",
+          "at": "@marinvarv",
+          "dashed": true,
+          "tone": "red",
+          "size": 28
+         },
+         {
+          "k": "label",
+          "x": 675,
+          "y": 470,
+          "text": "HAVANNAS HAMN",
+          "at": "@hamn",
+          "size": 24
+         }
+        ]
+       },
+       {
+        "t": "bigtext",
+        "text": "F-35 MOT HAVANNA",
+        "sub": "DIREKT MILITÄR ATTACK I NATT",
+        "at": "@slog-0.1",
+        "size": 110
+       }
+      ]
+     }
+    },
+    {
+     "key": "trump",
+     "script": "President Donald Trump kallar räden för en total framgång och hävdar att USA slog ut ett hemligt kubanskt drönar- och robotprogram –",
+     "source": "KÄLLA: NBC • AXIOS",
+     "chrome": true,
+     "body": {
+      "type": "stack",
+      "gap": 28,
+      "widgets": [
+       {
+        "t": "pict",
+        "height": 420,
+        "at": "@President",
+        "items": [
+         {
+          "k": "person",
+          "x": 100,
+          "y": 340,
+          "s": 1.5,
+          "at": "@Trump",
+          "label": "TRUMP"
+         },
+         {
+          "k": "box",
+          "x": 220,
+          "y": 40,
+          "w": 400,
+          "h": 100,
+          "text": "TOTAL FRAMGÅNG",
+          "at": "@framgång",
+          "tone": "green",
+          "size": 40,
+          "slam": true
+         },
+         {
+          "k": "box",
+          "x": 220,
+          "y": 200,
+          "w": 600,
+          "h": 120,
+          "text": "HEMLIGT DRÖNAR- OCH ROBOTPROGRAM",
+          "at": "@hemligt",
+          "dashed": true,
+          "tone": "red",
+          "size": 26
+         },
+         {
+          "k": "badge",
+          "x": 810,
+          "y": 140,
+          "label": "?",
+          "r": 50,
+          "at": "@robotprogram",
+          "tone": "red",
+          "pulse": true
+         }
+        ]
+       },
+       {
+        "t": "checklist",
+        "rows": [
+         {
+          "text": "TOTAL FRAMGÅNG",
+          "sub": "SÄGER TRUMP",
+          "state": "yes",
+          "at": "@total"
+         },
+         {
+          "text": "HEMLIGT PROGRAM UTSLAGET",
+          "sub": "PÅSTÅR TRUMP",
+          "state": "unknown",
+          "at": "@slog"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "key": "femton",
+     "script": "bara femton mil från den amerikanska kusten.",
+     "source": null,
+     "chrome": true,
+     "body": {
+      "type": "stack",
+      "gap": 26,
+      "widgets": [
+       {
+        "t": "map",
+        "title": "FLORIDA ↔ KUBA",
+        "view": {
+         "lon0": -88,
+         "lon1": -74,
+         "lat0": 21,
+         "lat1": 27.5
+        },
+        "squash": 0.85,
+        "dots": 80,
+        "at": "@bara",
+        "markers": [
+         {
+          "label": "HAVANNA",
+          "lon": -82.36,
+          "lat": 23.13,
+          "at": "@bara",
+          "tone": "red",
+          "side": "b"
+         },
+         {
+          "label": "KEY WEST",
+          "lon": -81.78,
+          "lat": 24.56,
+          "at": "@bara",
+          "tone": "blue",
+          "side": "t"
+         },
+         {
+          "label": "MIAMI",
+          "lon": -80.19,
+          "lat": 25.76,
+          "at": "@kusten",
+          "tone": "blue",
+          "side": "r"
+         }
+        ],
+        "routes": [
+         {
+          "from": 1,
+          "to": 0,
+          "at": "@femton",
+          "dur": 28,
+          "tone": "red",
+          "dashed": true,
+          "label": "≈ 15 MIL",
+          "curve": 0.0
+         }
+        ]
+       },
+       {
+        "t": "bigtext",
+        "text": "≈ 15 MIL",
+        "sub": "≈ 150 KM FRÅN FLORIDA",
+        "at": "@mil-0.1",
+        "size": 190
+       }
+      ]
+     }
+    },
+    {
+     "key": "bakgrund",
+     "script": "Men bakgrunden är större än ett par lagerlokaler.",
+     "source": null,
+     "chrome": true,
+     "body": {
+      "type": "stack",
+      "gap": 30,
+      "widgets": [
+       {
+        "t": "pict",
+        "height": 300,
+        "at": "@Men",
+        "items": [
+         {
+          "k": "box",
+          "x": 60,
+          "y": 100,
+          "w": 200,
+          "h": 100,
+          "text": "LAGER",
+          "at": "@lagerlokaler",
+          "dashed": true,
+          "size": 28
+         },
+         {
+          "k": "box",
+          "x": 290,
+          "y": 100,
+          "w": 200,
+          "h": 100,
+          "text": "LAGER",
+          "at": "@lagerlokaler+0.2",
+          "dashed": true,
+          "size": 28
+         },
+         {
+          "k": "box",
+          "x": 520,
+          "y": 40,
+          "w": 320,
+          "h": 220,
+          "text": "BAKGRUNDEN",
+          "at": "@större",
+          "tone": "red",
+          "size": 34,
+          "slam": true
+         }
+        ]
+       },
+       {
+        "t": "bigtext",
+        "text": "STÖRRE BAKGRUND",
+        "sub": "INTE BARA ETT PAR LAGERLOKALER",
+        "at": "@bakgrunden-0.1",
+        "size": 120
+       }
+      ]
+     }
+    },
+    {
+     "key": "blockad",
+     "script": "Under det senaste året har USA stramat åt Kuba med en stenhård bränsleblockad som lamslagit hela ön.",
+     "source": null,
+     "chrome": true,
+     "body": {
+      "type": "stack",
+      "gap": 26,
+      "widgets": [
+       {
+        "t": "pict",
+        "height": 470,
+        "at": "@Under",
+        "items": [
+         {
+          "k": "ship",
+          "x": 110,
+          "y": 240,
+          "s": 1.0,
+          "at": "@USA",
+          "label": "BRÄNSLE"
+         },
+         {
+          "k": "line",
+          "x1": 270,
+          "y1": 40,
+          "x2": 270,
+          "y2": 430,
+          "at": "@stramat",
+          "tone": "red"
+         },
+         {
+          "k": "x",
+          "x": 270,
+          "y": 240,
+          "s": 1.8,
+          "at": "@bränsleblockad"
+         },
+         {
+          "k": "badge",
+          "x": 480,
+          "y": 240,
+          "label": "KUBA",
+          "r": 90,
+          "at": "@Kuba"
+         },
+         {
+          "k": "bar",
+          "x": 700,
+          "y": 430,
+          "w": 100,
+          "h": 260,
+          "at": "@lamslagit",
+          "dur": 20,
+          "label": "BRÄNSLE",
+          "anim": {
+           "at": "@lamslagit",
+           "to": 0.05,
+           "steps": 5,
+           "dur": 50
+          }
+         },
+         {
+          "k": "bolt",
+          "x": 800,
+          "y": 110,
+          "s": 0.8,
+          "at": "@lamslagit",
+          "redAt": "@hela"
+         }
+        ]
+       },
+       {
+        "t": "bigtext",
+        "text": "BRÄNSLEBLOCKAD",
+        "sub": "LAMSLOG HELA ÖN",
+        "at": "@stenhård-0.1",
+        "size": 130
+       }
+      ]
+     }
+    },
+    {
+     "key": "press",
+     "script": "På sin presskonferens i dag nöjde sig Trump inte med att prata om vapen –",
+     "source": null,
+     "chrome": true,
+     "body": {
+      "type": "stack",
+      "gap": 28,
+      "widgets": [
+       {
+        "t": "pict",
+        "height": 380,
+        "at": "@På",
+        "items": [
+         {
+          "k": "person",
+          "x": 110,
+          "y": 320,
+          "s": 1.5,
+          "at": "@Trump",
+          "label": "TRUMP"
+         },
+         {
+          "k": "box",
+          "x": 260,
+          "y": 40,
+          "w": 440,
+          "h": 110,
+          "text": "PRESSKONFERENS",
+          "at": "@presskonferens",
+          "size": 36
+         },
+         {
+          "k": "box",
+          "x": 260,
+          "y": 210,
+          "w": 440,
+          "h": 100,
+          "text": "VAPEN",
+          "at": "@vapen",
+          "dashed": true,
+          "size": 36
+         },
+         {
+          "k": "x",
+          "x": 480,
+          "y": 260,
+          "s": 1.6,
+          "at": "@nöjde"
+         }
+        ]
+       },
+       {
+        "t": "bigtext",
+        "text": "INTE BARA VAPEN",
+        "sub": "TRUMP PÅ PRESSKONFERENSEN",
+        "at": "@nöjde-0.1",
+        "size": 130
+       }
+      ]
+     }
+    },
+    {
+     "key": "regim",
+     "script": "han sa rakt ut att USA vill se ett regimskifte och hotade med fler attacker om Havanna inte viker sig.",
+     "source": null,
+     "chrome": true,
+     "body": {
+      "type": "stack",
+      "gap": 26,
+      "widgets": [
+       {
+        "t": "pict",
+        "height": 470,
+        "at": "@han",
+        "items": [
+         {
+          "k": "box",
+          "x": 30,
+          "y": 40,
+          "w": 420,
+          "h": 120,
+          "text": "REGIMSKIFTE",
+          "at": "@regimskifte",
+          "tone": "red",
+          "size": 50,
+          "slam": true
+         },
+         {
+          "k": "building",
+          "x": 560,
+          "y": 40,
+          "w": 240,
+          "at": "@Havanna",
+          "label": "HAVANNA",
+          "fade": {
+           "at": "@viker",
+           "dur": 40,
+           "to": 0.15
+          }
+         },
+         {
+          "k": "plane",
+          "x": 60,
+          "y": 300,
+          "s": 1.1,
+          "at": "@fler",
+          "move": {
+           "x": 380,
+           "y": 300,
+           "at": "@attacker",
+           "dur": 36
+          }
+         },
+         {
+          "k": "plane",
+          "x": 60,
+          "y": 400,
+          "s": 1.1,
+          "at": "@fler+0.2",
+          "move": {
+           "x": 380,
+           "y": 400,
+           "at": "@attacker+0.2",
+           "dur": 36
+          }
+         },
+         {
+          "k": "link",
+          "x1": 430,
+          "y1": 330,
+          "x2": 540,
+          "y2": 260,
+          "at": "@attacker",
+          "dur": 16,
+          "arrow": true,
+          "flow": true,
+          "tone": "red"
+         }
+        ]
+       },
+       {
+        "t": "checklist",
+        "rows": [
+         {
+          "text": "VILL SE REGIMSKIFTE",
+          "state": "no",
+          "at": "@regimskifte"
+         },
+         {
+          "text": "HOTAR MED FLER ATTACKER",
+          "sub": "OM HAVANNA INTE VIKER SIG",
+          "state": "no",
+          "at": "@attacker"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "key": "explod",
+     "script": "Reaktionerna har exploderat.",
+     "source": null,
+     "chrome": true,
+     "body": {
+      "type": "stack",
+      "gap": 30,
+      "widgets": [
+       {
+        "t": "pict",
+        "height": 260,
+        "at": "@Reaktionerna",
+        "items": [
+         {
+          "k": "badge",
+          "x": 200,
+          "y": 130,
+          "label": "!",
+          "r": 56,
+          "at": "@Reaktionerna",
+          "tone": "red",
+          "pulse": true
+         },
+         {
+          "k": "badge",
+          "x": 438,
+          "y": 130,
+          "label": "!",
+          "r": 56,
+          "at": "@Reaktionerna+0.2",
+          "tone": "red",
+          "pulse": true
+         },
+         {
+          "k": "badge",
+          "x": 676,
+          "y": 130,
+          "label": "!",
+          "r": 56,
+          "at": "@exploderat",
+          "tone": "red",
+          "pulse": true
+         }
+        ]
+       },
+       {
+        "t": "bigtext",
+        "text": "EXPLODERAT",
+        "sub": "REAKTIONERNA VÄLLER IN",
+        "at": "@exploderat-0.1",
+        "size": 190
+       }
+      ]
+     }
+    },
+    {
+     "key": "kuba",
+     "script": "Kuba förnekar helt att de utgör något hot,",
+     "source": "KÄLLA: AXIOS • NBC • FOX NEWS",
+     "chrome": true,
+     "body": {
+      "type": "stack",
+      "gap": 28,
+      "widgets": [
+       {
+        "t": "pict",
+        "height": 380,
+        "at": "@Kuba",
+        "items": [
+         {
+          "k": "badge",
+          "x": 150,
+          "y": 200,
+          "label": "KUBA",
+          "r": 86,
+          "at": "@Kuba"
+         },
+         {
+          "k": "box",
+          "x": 330,
+          "y": 70,
+          "w": 500,
+          "h": 110,
+          "text": "INGET HOT",
+          "at": "@hot",
+          "tone": "green",
+          "size": 52,
+          "slam": true
+         },
+         {
+          "k": "x",
+          "x": 580,
+          "y": 125,
+          "s": 0.01,
+          "at": "@förnekar"
+         },
+         {
+          "k": "label",
+          "x": 580,
+          "y": 250,
+          "text": "KUBA FÖRNEKAR",
+          "at": "@förnekar",
+          "size": 28,
+          "tone": "red"
+         }
+        ]
+       },
+       {
+        "t": "bigtext",
+        "text": "FÖRNEKAR HELT",
+        "sub": "KUBA: VI ÄR INGET HOT",
+        "at": "@förnekar-0.1",
+        "size": 150
+       }
+      ]
+     }
+    },
+    {
+     "key": "experter",
+     "script": "och oberoende experter ifrågasätter om några offensiva drönare mot USA ens existerar.",
+     "source": "KÄLLA: AXIOS • NBC • FOX NEWS",
+     "chrome": true,
+     "body": {
+      "type": "stack",
+      "gap": 28,
+      "widgets": [
+       {
+        "t": "pict",
+        "height": 400,
+        "at": "@och",
+        "items": [
+         {
+          "k": "person",
+          "x": 130,
+          "y": 320,
+          "s": 1.5,
+          "at": "@oberoende",
+          "label": "EXPERTER"
+         },
+         {
+          "k": "box",
+          "x": 300,
+          "y": 60,
+          "w": 500,
+          "h": 110,
+          "text": "OFFENSIVA DRÖNARE",
+          "at": "@offensiva",
+          "dashed": true,
+          "tone": "red",
+          "size": 34
+         },
+         {
+          "k": "badge",
+          "x": 570,
+          "y": 270,
+          "label": "?",
+          "r": 70,
+          "at": "@ens",
+          "tone": "red",
+          "pulse": true
+         }
+        ]
+       },
+       {
+        "t": "bigtext",
+        "text": "FINNS DE ENS?",
+        "sub": "EXPERTER FRÅGAR SIG",
+        "at": "@existerar-0.2",
+        "size": 150
+       }
+      ]
+     }
+    },
+    {
+     "key": "varlden",
+     "script": "Samtidigt har både Frankrikes president Macron, Kina, Ryssland, Brasilien och Mexiko fördömt attacken som ett brott mot folkrätten.",
+     "source": "KÄLLA: AXIOS • NBC • FOX NEWS",
+     "chrome": true,
+     "body": {
+      "type": "stack",
+      "gap": 26,
+      "widgets": [
+       {
+        "t": "map",
+        "title": "FÖRDÖMER ATTACKEN",
+        "view": {
+         "lon0": -125,
+         "lon1": 135,
+         "lat0": -30,
+         "lat1": 65
+        },
+        "squash": 0.8,
+        "dots": 96,
+        "at": "@Samtidigt",
+        "markers": [
+         {
+          "label": "KUBA",
+          "lon": -82.4,
+          "lat": 23.1,
+          "at": "@Samtidigt",
+          "tone": "red",
+          "side": "t"
+         },
+         {
+          "label": "FRANKRIKE",
+          "lon": 2.35,
+          "lat": 48.85,
+          "at": "@Frankrikes",
+          "tone": "blue",
+          "side": "t"
+         },
+         {
+          "label": "KINA",
+          "lon": 116.4,
+          "lat": 39.9,
+          "at": "@Kina",
+          "tone": "blue",
+          "side": "b"
+         },
+         {
+          "label": "RYSSLAND",
+          "lon": 37.6,
+          "lat": 55.75,
+          "at": "@Ryssland",
+          "tone": "blue",
+          "side": "t"
+         },
+         {
+          "label": "BRASILIEN",
+          "lon": -47.9,
+          "lat": -15.8,
+          "at": "@Brasilien",
+          "tone": "blue",
+          "side": "b"
+         },
+         {
+          "label": "MEXIKO",
+          "lon": -99.1,
+          "lat": 19.4,
+          "at": "@Mexiko",
+          "tone": "blue",
+          "side": "l"
+         }
+        ],
+        "routes": [
+         {
+          "from": 1,
+          "to": 0,
+          "at": "@Macron",
+          "dur": 30,
+          "tone": "blue",
+          "dashed": true
+         },
+         {
+          "from": 2,
+          "to": 0,
+          "at": "@Kina",
+          "dur": 30,
+          "tone": "blue",
+          "dashed": true
+         },
+         {
+          "from": 3,
+          "to": 0,
+          "at": "@Ryssland",
+          "dur": 30,
+          "tone": "blue",
+          "dashed": true
+         },
+         {
+          "from": 4,
+          "to": 0,
+          "at": "@Brasilien",
+          "dur": 30,
+          "tone": "blue",
+          "dashed": true
+         },
+         {
+          "from": 5,
+          "to": 0,
+          "at": "@Mexiko",
+          "dur": 20,
+          "tone": "blue",
+          "dashed": true
+         }
+        ]
+       },
+       {
+        "t": "bigtext",
+        "text": "BROTT MOT FOLKRÄTTEN",
+        "sub": "FÖRDÖMS AV FLER LÄNDER",
+        "at": "@brott-0.1",
+        "size": 100
+       }
+      ]
+     }
+    },
+    {
+     "key": "sjalvforsvar",
+     "script": "USA talar om självförsvar. Resten av världen ser ett oprovocerat angrepp för att störta en regim.",
+     "source": null,
+     "chrome": true,
+     "body": {
+      "type": "stack",
+      "gap": 28,
+      "widgets": [
+       {
+        "t": "pict",
+        "height": 450,
+        "at": "@USA",
+        "items": [
+         {
+          "k": "scale",
+          "x": 438,
+          "y": 50,
+          "w": 600,
+          "at": "@USA",
+          "leftLabel": "SJÄLVFÖRSVAR",
+          "rightLabel": "OPROVOCERAT",
+          "tiltAt": "@Resten"
+         }
+        ]
+       },
+       {
+        "t": "bigtext",
+        "text": "TVÅ VERSIONER",
+        "sub": "USA MOT RESTEN AV VÄRLDEN",
+        "at": "@Resten-0.1",
+        "size": 150
+       }
+      ]
+     }
+    },
+    {
+     "key": "slut",
+     "script": "Är det här en isolerad varning – eller starten på nästa stora konflikt?",
+     "source": null,
+     "chrome": true,
+     "body": {
+      "type": "binary",
+      "question": "VARNING ELLER NÄSTA KONFLIKT?",
+      "questionAt": "@Är",
+      "options": [
+       "VARNING",
+       "KONFLIKT"
+      ],
+      "optionsAt": "@isolerad",
+      "switchAt": "@eller"
+     }
+    }
+   ]
+  }
+ ]
+}
