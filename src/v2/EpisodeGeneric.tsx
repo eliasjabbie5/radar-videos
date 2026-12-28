@@ -7,6 +7,7 @@ import {SFX_LIBRARY, SFX_MASTER} from '../lib/sfx';
 import type {SfxEvent} from '../data/types';
 import type {Episode2} from '../data/types2';
 import {ChainChrome} from './ChainChrome';
+import {RadarLogo} from './RadarLogo';
 import {renderScene2} from './scenes2';
 
 const SceneTransition: React.FC<{duration: number; t: number; fadeIn: boolean; fadeOut: boolean; children: React.ReactNode}> = ({duration, t, fadeIn, fadeOut, children}) => {
@@ -51,8 +52,9 @@ export const EpisodeGeneric: React.FC<{episode: Episode2}> = ({episode}) => {
 
       <ChainChrome episode={episode} />
       <Captions captions={episode.captions} />
+      {episode.meta.logo && <RadarLogo />}
 
-      <AbsoluteFill style={{backgroundColor: colors.canvas, opacity: prog(frame, durationInFrames - 24, 24), pointerEvents: 'none'}} />
+      {!episode.meta.hardCut && <AbsoluteFill style={{backgroundColor: colors.canvas, opacity: prog(frame, durationInFrames - 24, 24), pointerEvents: 'none'}} />}
     </AbsoluteFill>
   );
 };

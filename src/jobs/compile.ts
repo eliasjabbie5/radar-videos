@@ -66,7 +66,7 @@ function resolveBody(node: unknown, i: number, ctx: Ctx, key = ''): unknown {
 type Add = (local: number, name: SfxName, volume?: number) => void;
 
 /** Sound effects derived from what each widget does. All reveal times are already local frames. */
-function sfxForBody(body: Scene2['body'], add: Add) {
+function sfxForBody(body: Scene2['body'], add: Add, sceneFrames = 0) {
   const stamp = (s?: {at: number}) => s && add(s.at, 'stamp', 0.9);
   if (body.type === 'hookTiles') {
     body.tiles.forEach((t) => add(t.at, t.locked ? 'lock' : 'pop', 0.9));
@@ -87,6 +87,29 @@ function sfxForBody(body: Scene2['body'], add: Add) {
     for (const w of body.widgets) {
       switch (w.t) {
         case 'bigtext': add(w.at, 'thud', 0.8); break;
+        case 'pict':
+          w.items.forEach((it) => {
+            if (it.k === 'x') add(it.at, 'thud', 0.8);
+            else if (it.k === 'box' && it.slam) add(it.at, 'stamp', 0.9);
+            else if (it.k === 'orbit') {
+              const end = Math.min(it.until ?? 1e9, it.redAt ?? 1e9, sceneFrames || 1e9);
+              const acc = it.accelAt ?? 1e9;
+              const l2 = it.lapSec2 ?? it.lapSec;
+              for (let lap = 1; lap < 60; lap++) {
+                const fr = lap * it.lapSec * 30 <= acc - it.dotAt ? it.dotAt + lap * it.lapSec * 30 : acc + (lap * it.lapSec - Math.max(0, acc - it.dotAt) / 30) * 30 * (l2 / it.lapSec);
+                if (fr >= end) break;
+                add(fr, 'ping', 0.55);
+              }
+              it.centerTexts?.forEach((t) => add(t.at, 'tick_soft', 1));
+              if (it.redAt !== undefined) add(it.redAt, 'thud', 0.9);
+            } else if (it.k === 'bar' && it.anim) add(it.anim.at, 'tick', 1);
+            else if (it.k === 'coin') add(it.at, 'tick_soft', 1);
+            else if (it.k === 'plane') add(it.at, 'whoosh', 0.8);
+            else if (it.k === 'bolt' && it.redAt !== undefined) add(it.redAt, 'warn', 0.8);
+            else if (it.k === 'link') add(it.at, 'swish', 0.8);
+            else if (it.k !== 'label' && it.k !== 'line') add(it.at, 'pop', 0.8);
+          });
+          break;
         case 'counter': add(w.at, 'count', 0.9); break;
         case 'cards':
           w.cards.forEach((c) => {
@@ -142,7 +165,7 @@ export function compileJob(job: Job): Episode2 {
     throw new SpecError(`Spec has ${spec.scenes.length} scenes but timing has ${timing.sceneStarts.length}`);
   }
   const starts = timing.sceneStarts.map((s) => Math.round(s * FPS));
-  const total = Math.round((timing.AUDIO_SECONDS + TAIL_SECONDS) * FPS);
+  const total = Math.round((timing.AUDIO_SECONDS + (spec.hardCut ? 0 : TAIL_SECONDS)) * FPS);
   const ctx: Ctx = {timing, starts};
 
   const scenes: Scene2[] = spec.scenes.map((s, i) => ({
@@ -169,7 +192,11 @@ export function compileJob(job: Job): Episode2 {
   const push = (at: number, name: SfxName, volume = 1) => sfx.push({at: Math.max(0, at), name, volume});
   starts.slice(1).forEach((st) => push(st - 4, 'whoosh'));
   unlockAt.forEach((u) => u !== null && push(u, 'unlock'));
-  scenes.forEach((sc, i) => sfxForBody(sc.body, (local, name, vol) => push(starts[i] + local, name, vol)));
+  scenes.forEach((sc, i) => sfxForBody(sc.body, (local, name, vol) => push(starts[i] + local, name, vol), sc.duration));
+  if (spec.bed) {
+    const stop = Math.round(resolveSeconds(spec.bed.stopAt, undefined, ctx).sec * FPS);
+    for (let at = 6; at < stop; at += spec.bed.every) push(at, 'tick', spec.bed.volume);
+  }
   sfx.sort((a, b) => a.at - b.at);
 
   const captions: Caption[] = timing.words.map((w, i) => ({
@@ -181,7 +208,7 @@ export function compileJob(job: Job): Episode2 {
   }));
 
   return {
-    meta: {id: spec.id, tag: spec.tag, fps: FPS, width: 1080, height: 1920},
+    meta: {id: spec.id, tag: spec.tag, fps: FPS, width: 1080, height: 1920, logo: spec.logo, hardCut: spec.hardCut},
     audioFile: spec.audioFile,
     transitionFrames: 18,
     chain: {labels: spec.chain.labels, unlockAt},
@@ -191,4 +218,4 @@ export function compileJob(job: Job): Episode2 {
   };
 }
 
-export const jobDuration = (job: Job) => Math.round((job.timing.AUDIO_SECONDS + TAIL_SECONDS) * FPS);
+export const jobDuration = (job: Job) => Math.round((job.timing.AUDIO_SECONDS + (job.spec.hardCut ? 0 : TAIL_SECONDS)) * FPS);

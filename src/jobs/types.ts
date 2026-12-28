@@ -26,6 +26,12 @@ export type JobScene = Omit<Scene2, 'from' | 'duration'>;
 export interface JobSpec {
   id: string;
   tag: string;
+  /** show the radar wordmark bottom-right (inside the TikTok safe zone) */
+  logo?: boolean;
+  /** end exactly on the last word: no tail, no fade-out (series cliffhanger hard cut) */
+  hardCut?: boolean;
+  /** quiet ticking bed under the voice: one tick every `every` frames at `volume`, stopping at word ref `stopAt` */
+  bed?: {every: number; volume: number; stopAt: string};
   /** Path under public/, e.g. "jobs/abc/part1.mp3". */
   audioFile: string;
   chain: {

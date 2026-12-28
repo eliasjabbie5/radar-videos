@@ -53,6 +53,9 @@ for (const part of job.parts) {
   const spec = {
     id: tag,
     tag: part.tag,
+    logo: part.logo,
+    hardCut: part.hardCut,
+    bed: part.bed,
     audioFile: `jobs/${job.id}/part${n}.mp3`,
     chain: part.chain,
     scenes: part.scenes.map(({script, ...rest}) => rest),

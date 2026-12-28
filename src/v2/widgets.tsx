@@ -21,6 +21,7 @@ import type {
   VersusW,
   Widget,
 } from '../data/types2';
+import {Pict} from './pict';
 import {Icon, Person, StampBox, W, toneColor} from './ui';
 import {LAND_CELL, LAND_LAT0, LAND_LON0, LAND_ROWS} from '../data/landmask';
 import {SE_CELL, SE_LAT0, SE_LON0, SE_ROWS} from '../data/swedenmask';
@@ -427,7 +428,7 @@ export const Bars: React.FC<{w: BarsW}> = ({w}) => {
         const dots = Array.from({length: r.n});
         return (
           <Reveal key={r.label} at={r.at - 6} y={10} style={{display: 'flex', alignItems: 'center', gap: 16, marginTop: 14}}>
-            <span style={{...mono(28, {fontWeight: 500, color: colors.ink}), width: 92}}>{r.label}</span>
+            <span style={{...mono(28, {fontWeight: 500, color: colors.ink}), minWidth: 92}}>{r.label}</span>
             <div style={{display: 'flex', flexWrap: 'wrap', gap: 6, flex: 1}}>
               {dots.map((_, i) => (
                 <span key={i} style={{width: 20, height: 20, borderRadius: 20, background: i < lit ? toneColor(r.tone ?? 'ink') : colors.track}} />
@@ -817,6 +818,7 @@ export const SwedenMap: React.FC<{w: SwedenW}> = ({w}) => {
 
 export const renderWidget = (w: Widget, key: number): React.ReactNode => {
   switch (w.t) {
+    case 'pict': return <Pict key={key} w={w} />;
     case 'sweden': return <SwedenMap key={key} w={w} />;
     case 'map': return <GeoMap key={key} w={w} />;
     case 'ring': return <Ring key={key} w={w} />;
