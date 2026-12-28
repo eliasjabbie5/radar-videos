@@ -147,6 +147,7 @@ export type PictItem =
   | {k: 'bar'; x: number; y: number; w: number; h: number; at: number; tone?: Tone; label?: string; dur?: number; anim?: {at: number; to: number; steps?: number; dur?: number}}
   | {k: 'bolt'; x: number; y: number; s?: number; at: number; redAt?: number}
   | {k: 'graph'; x: number; y: number; w: number; h: number; at: number; dur?: number; dropAt?: number; down?: boolean}
+  | {k: 'shape'; pts: [number, number][]; at: number; tone?: Tone; dashed?: boolean}
   | {k: 'label'; x: number; y: number; text: string; at: number; tone?: Tone; size?: number; color?: string}
   | {k: 'scale'; x: number; y: number; w?: number; at: number; tiltAt?: number; leftLabel: string; rightLabel: string};
 /** Silhouette/pictogram stage on a glass card: canvas is 876 wide x `height`. */

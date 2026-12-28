@@ -31,3 +31,12 @@ def graph(x,y,w,h,at,dur=60,dropAt=None,down=False): return _opt({"k":"graph","x
 def scale(x,y,at,left,right,w=600,tiltAt=None): return _opt({"k":"scale","x":x,"y":y,"w":w,"at":at,"leftLabel":left,"rightLabel":right},tiltAt=tiltAt)
 def write(job_id,parts,path):
     json.dump({"id":job_id,"parts":parts},open(path,'w'),ensure_ascii=False,indent=1)
+
+def shape(pts,at,tone=None,dashed=False): return _opt({"k":"shape","pts":[[round(a,1),round(b,1)] for a,b in pts],"at":at},tone=tone,dashed=dashed)
+CUBA=[(-84.95,21.85),(-84.4,22.35),(-83.5,22.9),(-82.8,23.05),(-82.36,23.14),(-81.5,23.12),(-81.15,23.15),(-80.0,23.0),(-79.2,22.55),(-78.2,22.35),(-77.5,21.95),(-76.8,21.6),(-76.2,21.15),(-75.5,21.0),(-74.9,20.7),(-74.2,20.25),(-74.13,20.2),(-74.7,19.95),(-75.6,19.9),(-75.83,19.98),(-76.8,19.9),(-77.7,19.85),(-77.3,20.6),(-78.0,21.3),(-78.8,21.6),(-79.7,21.85),(-80.4,22.0),(-81.1,22.1),(-82.0,22.2),(-83.0,22.2),(-84.0,21.9)]
+FLORIDA=[(-82.2,27.6),(-81.9,26.5),(-81.1,25.2),(-80.4,25.1),(-80.13,25.8),(-80.0,26.7),(-80.05,27.6)]
+class Proj:
+    """lon/lat -> canvas px for pict maps: x=(lon-lon0)*sx+x0, y=(lat1-lat)*sy+y0"""
+    def __init__(s,lon0,lat1,sx,sy,x0=0,y0=0): s.lon0,s.lat1,s.sx,s.sy,s.x0,s.y0=lon0,lat1,sx,sy,x0,y0
+    def __call__(s,lon,lat): return ((lon-s.lon0)*s.sx+s.x0,(s.lat1-lat)*s.sy+s.y0)
+    def poly(s,pts): return [s(a,b) for a,b in pts]

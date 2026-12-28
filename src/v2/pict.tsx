@@ -330,6 +330,12 @@ const Item: React.FC<{it: PictItem; f: number}> = ({it, f}) => {
         </g>
       );
     }
+    case 'shape': {
+      const c = it.tone ? tone : INK;
+      return (
+        <polygon points={it.pts.map((q) => q.join(',')).join(' ')} fill={c} fillOpacity={0.12 * p} stroke={c} strokeWidth={5} strokeLinejoin="round" strokeDasharray={it.dashed ? '3 11' : undefined} strokeLinecap="round" opacity={p} />
+      );
+    }
     case 'label':
       return (
         <text x={it.x} y={it.y + (1 - p) * 10} textAnchor="middle" opacity={p} style={txt(it.size ?? 26, it.color ?? (it.tone ? tone : colors.muted))}>

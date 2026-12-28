@@ -1,12 +1,20 @@
 import sys; sys.path.insert(0,'scripts/job')
 from h import *
 SRC1='KÄLLA: NBC • AXIOS'; SRC2='KÄLLA: AXIOS • NBC • FOX NEWS'
-sc=[
-S("forsta","För första gången sedan Grisbukten år 1961 har USA precis genomfört en direkt militär attack mot Kuba.",None,True,
- stack({"t":"map","title":"KUBA","view":{"lon0":-86,"lon1":-73,"lat0":19.5,"lat1":24.3},"squash":0.9,"dots":74,"at":"@För",
-   "markers":[{"label":"GRISBUKTEN","lon":-81.15,"lat":22.07,"at":"@Grisbukten","tone":"muted","side":"b"},{"label":"HAVANNA","lon":-82.36,"lat":23.13,"at":"@attack","tone":"red","side":"t"}]},
+P2=Proj(-85.4,27.6,75,62,30,12)
+P1=Proj(-85.5,23.95,70,76,28,22)
+S1=S("forsta","För första gången sedan Grisbukten år 1961 har USA precis genomfört en direkt militär attack mot Kuba.",None,True,
+ stack(pict(380,"@För",[
+   shape(P1.poly(CUBA),"@För"),
+   bd(*P1(-81.15,22.07),"","@Grisbukten",12,tone="muted") if False else {"k":"badge","x":P1(-81.15,22.07)[0],"y":P1(-81.15,22.07)[1],"label":"•","r":14,"at":"@Grisbukten","tone":"muted"},
+   lb(P1(-81.15,22.07)[0],P1(-81.15,22.07)[1]+52,"GRISBUKTEN","@Grisbukten",None,24),
+   {"k":"badge","x":P1(-82.36,23.13)[0],"y":P1(-82.36,23.13)[1],"label":"•","r":14,"at":"@attack","tone":"red","pulse":True},
+   lb(P1(-82.36,23.13)[0],P1(-82.36,23.13)[1]-34,"HAVANNA","@attack","red",26),
+   lb(438,350,"KUBA","@För",None,26)]),
   {"t":"timeline","nodes":[{"label":"1961","sub":"GRISBUKTEN","at":"@1961"},{"label":"I NATT","sub":"F-35 MOT HAVANNA","tone":"red","at":"@precis"}]},
-  big("FÖRSTA GÅNGEN","SEDAN GRISBUKTEN","@första-0.1",150),gap=26)),
+  big("FÖRSTA GÅNGEN","SEDAN GRISBUKTEN","@första-0.1",150),gap=26))
+sc=[
+S1,
 S("natt","I natt slog amerikanska F-35-stridsflyg till mot en militär anläggning och ett marinvarv i Havannas hamn.",SRC1,True,
  stack(pict(480,"@natt",[
    plane(-80,110,"@F-35-stridsflyg",1.1,move={"x":400,"y":110,"at":"@F-35-stridsflyg","dur":44}),
@@ -25,9 +33,16 @@ S("trump","President Donald Trump kallar räden för en total framgång och häv
    bd(810,140,"?","@robotprogram",50,tone="red",pulse=True)]),
   chk(("TOTAL FRAMGÅNG","SÄGER TRUMP","yes","@total"),("HEMLIGT PROGRAM UTSLAGET","PÅSTÅR TRUMP","unknown","@slog")),gap=28)),
 S("femton","bara femton mil från den amerikanska kusten.",None,True,
- stack({"t":"map","title":"FLORIDA ↔ KUBA","view":{"lon0":-88,"lon1":-74,"lat0":21,"lat1":27.5},"squash":0.85,"dots":80,"at":"@bara",
-   "markers":[{"label":"HAVANNA","lon":-82.36,"lat":23.13,"at":"@bara","tone":"red","side":"b"},{"label":"KEY WEST","lon":-81.78,"lat":24.56,"at":"@bara","tone":"blue","side":"t"},{"label":"MIAMI","lon":-80.19,"lat":25.76,"at":"@kusten","tone":"blue","side":"r"}],
-   "routes":[{"from":1,"to":0,"at":"@femton","dur":28,"tone":"red","dashed":True,"label":"≈ 15 MIL","curve":0.0}]},
+ stack(pict(500,"@bara",[
+   shape(P2.poly(FLORIDA),"@bara","blue"),shape(P2.poly(CUBA),"@bara"),
+   lb(*P2(-81.2,26.9),"FLORIDA","@bara","blue",26),
+   {"k":"badge","x":P2(-81.78,24.56)[0],"y":P2(-81.78,24.56)[1],"label":"•","r":13,"at":"@bara","tone":"blue"},
+   lb(P2(-81.78,24.56)[0]-70,P2(-81.78,24.56)[1]+8,"KEY WEST","@bara","blue",22),
+   {"k":"badge","x":P2(-82.36,23.13)[0],"y":P2(-82.36,23.13)[1],"label":"•","r":13,"at":"@bara","tone":"red","pulse":True},
+   lb(P2(-82.36,23.13)[0]-20,P2(-82.36,23.13)[1]+46,"HAVANNA","@bara","red",24),
+   ln(*P2(-81.78,24.56),*P2(-82.36,23.13),"@femton","red",True,26,True),
+   lb(P2(-81.9,23.85)[0]+110,P2(-81.9,23.85)[1],"≈ 15 MIL","@femton","red",34),
+   lb(438,490,"KUBA","@bara",None,26)]),
   big("≈ 15 MIL","≈ 150 KM FRÅN FLORIDA","@mil-0.1",190),gap=26)),
 S("bakgrund","Men bakgrunden är större än ett par lagerlokaler.",None,True,
  stack(pict(300,"@Men",[bx(60,100,200,100,"LAGER","@lagerlokaler",None,True,None,28),bx(290,100,200,100,"LAGER","@lagerlokaler+0.2",None,True,None,28),
@@ -40,7 +55,7 @@ S("blockad","Under det senaste året har USA stramat åt Kuba med en stenhård b
    bd(480,240,"KUBA","@Kuba",90),
    bar(700,430,100,260,"@lamslagit","BRÄNSLE",None,{"at":"@lamslagit","to":0.05,"steps":5,"dur":50}),
    bolt(800,110,"@lamslagit",0.8,redAt="@hela")]),
-  big("BRÄNSLEBLOCKAD","LAMSLOG HELA ÖN","@stenhård-0.1",130),gap=26)),
+  big("BRÄNSLEBLOCKAD","LAMSLOG HELA ÖN","@stenhård-0.1",102),gap=26)),
 S("press","På sin presskonferens i dag nöjde sig Trump inte med att prata om vapen –",None,True,
  stack(pict(380,"@På",[
    pr(110,320,"@Trump","TRUMP",1.5),
@@ -56,7 +71,7 @@ S("regim","han sa rakt ut att USA vill se ett regimskifte och hotade med fler at
   chk(("VILL SE REGIMSKIFTE","","no","@regimskifte"),("HOTAR MED FLER ATTACKER","OM HAVANNA INTE VIKER SIG","no","@attacker")),gap=26)),
 S("explod","Reaktionerna har exploderat.",None,True,
  stack(pict(260,"@Reaktionerna",[bd(200,130,"!","@Reaktionerna",56,tone="red",pulse=True),bd(438,130,"!","@Reaktionerna+0.2",56,tone="red",pulse=True),bd(676,130,"!","@exploderat",56,tone="red",pulse=True)]),
-  big("EXPLODERAT","REAKTIONERNA VÄLLER IN","@exploderat-0.1",190),gap=30)),
+  big("EXPLODERAT","REAKTIONERNA VÄLLER IN","@exploderat-0.1",150),gap=30)),
 S("kuba","Kuba förnekar helt att de utgör något hot,",SRC2,True,
  stack(pict(380,"@Kuba",[
    bd(150,200,"KUBA","@Kuba",86),
